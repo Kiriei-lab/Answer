@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine? 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+```
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        position: relative;
+    }
+
+    /* Floating hearts animation */
+    @keyframes float {
+        0% {
+            transform: translateY(100vh) rotate(0deg);
+            opacity: 0;
+        }
+        10% {
+            opacity: 1;
+        }
+        90% {
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-100vh) rotate(360deg);
+            opacity: 0;
+        }
+    }
+
+    .heart {
+        position: absolute;
+        font-size: 30px;
+        animation: float linear infinite;
+        pointer-events: none;
+    }
+
+    .heart:nth-child(1) { left: 10%; animation-duration: 8s; animation-delay: 0s; }
+    .heart:nth-child(2) { left: 20%; animation-duration: 10s; animation-delay: 2s; }
+    .heart:nth-child(3) { left: 30%; animation-duration: 12s; animation-delay: 4s; }
+    .heart:nth-child(4) { left: 40%; animation-duration: 9s; animation-delay: 1s; }
+    .heart:nth-child(5) { left: 50%; animation-duration: 11s; animation-delay: 3s; }
+    .heart:nth-child(6) { left: 60%; animation-duration: 10s; animation-delay: 5s; }
+    .heart:nth-child(7) { left: 70%; animation-duration: 13s; animation-delay: 0s; }
+    .heart:nth-child(8) { left: 80%; animation-duration: 9s; animation-delay: 2s; }
+    .heart:nth-child(9) { left: 90%; animation-duration: 11s; animation-delay: 4s; }
+
+    .container {
+        background: white;
+        padding: 60px 50px;
+        border-radius: 30px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        text-align: center;
+        max-width: 500px;
+        width: 90%;
+        position: relative;
+        z-index: 10;
+        animation: fadeIn 0.8s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: scale(0.8);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    .emoji {
+        font-size: 80px;
+        margin-bottom: 20px;
+        animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+        0%, 100% {
+            transform: scale(1);
+        }
+        50% {
+            transform: scale(1.1);
+        }
+    }
+
+    h1 {
+        font-size: 2.5em;
+        color: #e74c3c;
+        margin-bottom: 15px;
+        font-weight: 700;
+    }
+
+    p {
+        font-size: 1.2em;
+        color: #555;
+        margin-bottom: 40px;
+    }
+
+    .button-container {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    button {
+        padding: 18px 45px;
+        font-size: 1.2em;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .yes-btn {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        color: white;
+    }
+
+    .yes-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(245, 87, 108, 0.4);
+    }
+
+    .no-btn {
+        background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        color: #555;
+    }
+
+    .no-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(168, 237, 234, 0.4);
+    }
+
+    .try-again-btn {
+        background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+        color: white;
+        margin-top: 30px;
+    }
+
+    .try-again-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(132, 250, 176, 0.4);
+    }
+
+    .message {
+        font-size: 1.8em;
+        color: #27ae60;
+        margin-bottom: 20px;
+        font-weight: 600;
+        animation: bounce 0.6s ease-in-out;
+    }
+
+    @keyframes bounce {
+        0%, 100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-10px);
+        }
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .celebration {
+        font-size: 60px;
+        margin-bottom: 20px;
+    }
+</style>
+```
+
+</head>
+<body>
+    <!-- Floating hearts -->
+    <div class="heart">💗</div>
+    <div class="heart">💖</div>
+    <div class="heart">💕</div>
+    <div class="heart">💓</div>
+    <div class="heart">💝</div>
+    <div class="heart">💗</div>
+    <div class="heart">💖</div>
+    <div class="heart">💕</div>
+    <div class="heart">💓</div>
+
+```
+<div class="container">
+    <!-- Home Page -->
+    <div id="homePage">
+        <div class="emoji">💝</div>
+        <h1>Will You Be My Valentine?</h1>
+        <p>I have something special to ask you...</p>
+        <div class="button-container">
+            <button class="yes-btn" onclick="showYesPage()">Yes! 💕</button>
+            <button class="no-btn" onclick="showNoPage()">No</button>
+        </div>
+    </div>
+
+    <!-- No Page -->
+    <div id="noPage" class="hidden">
+        <div class="emoji">😢</div>
+        <h1>Try Again!</h1>
+        <p>Come on, give it another chance! 💔</p>
+        <div class="button-container">
+            <button class="try-again-btn" onclick="showHomePage()">Try Again</button>
+        </div>
+    </div>
+
+    <!-- Yes Page -->
+    <div id="yesPage" class="hidden">
+        <div class="celebration">🎉✨💖✨🎉</div>
+        <div class="message">Thank you so much Keertana!</div>
+        <div class="emoji">🥰</div>
+        <p>You've made me the happiest! 💕</p>
+    </div>
+</div>
+
+<script>
+    function showYesPage() {
+        document.getElementById('homePage').classList.add('hidden');
+        document.getElementById('noPage').classList.add('hidden');
+        document.getElementById('yesPage').classList.remove('hidden');
+    }
+
+    function showNoPage() {
+        document.getElementById('homePage').classList.add('hidden');
+        document.getElementById('yesPage').classList.add('hidden');
+        document.getElementById('noPage').classList.remove('hidden');
+    }
+
+    function showHomePage() {
+        document.getElementById('noPage').classList.add('hidden');
+        document.getElementById('yesPage').classList.add('hidden');
+        document.getElementById('homePage').classList.remove('hidden');
+    }
+</script>
+```
+
+</body>
+</html>
